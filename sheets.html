@@ -584,9 +584,11 @@
           return passthrough;
         }
 
+        // auto_redirect=false keeps the UTMs on the checkout URL when Shopify bounces
+        // the shopper through Shop Pay and back (without it they get dropped).
         function buildCheckoutReturnPath(passthroughParams) {
           var query = passthroughParams.toString();
-          return query ? '/checkout?' + query : '/checkout';
+          return query ? '/checkout?auto_redirect=false&' + query : '/checkout';
         }
 
         function appendAutoGift(cartAddParams, variantId) {

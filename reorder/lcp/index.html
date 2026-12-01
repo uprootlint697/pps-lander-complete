@@ -856,8 +856,10 @@
     incoming.forEach(function (value, key) {
       if (key !== 'discount') checkoutParams.append(key, value);
     });
+    // auto_redirect=false keeps the UTMs on the checkout URL when Shopify bounces
+    // the shopper through Shop Pay and back (without it they get dropped).
     var checkoutPath = checkoutParams.toString()
-      ? '/checkout?' + checkoutParams.toString()
+      ? '/checkout?auto_redirect=false&' + checkoutParams.toString()
       : '/checkout';
 
     cartAddParams.set('return_to', checkoutPath);
